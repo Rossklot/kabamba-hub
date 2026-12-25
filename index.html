@@ -160,21 +160,31 @@
         </a>
 
         <!-- Door 04: Infrastructure Project -->
-        <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess&lang=en"
-           data-door="infra-solar-bess"
-           class="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-md" target="_blank" rel="noopener noreferrer">
-          <div>
-            <div class="flex items-center justify-between mb-4">
-              <span data-i18n="door4-tag" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Door 04 · Infrastructure</span>
-              <span class="text-slate-400 group-hover:text-emerald-400 transition-colors text-lg">↗</span>
+        <div data-door="infra-solar-bess"
+               class="group flex flex-col justify-between p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 transition-all shadow-sm hover:shadow-md">
+            <div>
+              <div class="flex items-center justify-between mb-4">
+                <span data-i18n="door4-tag" class="text-xs font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">Door 04 · Infrastructure</span>
+                <span class="text-slate-400 group-hover:text-emerald-400 transition-colors text-lg">↗</span>
+              </div>
+              <h3 data-i18n="door4-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Solar + BESS Grid Infrastructure</h3>
+              <p data-i18n="door4-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Model 20-year contracted PPA cash flows (50 MW / 100 MWh), 70% senior debt sizing, and DSCR covenant stress-testing.</p>
             </div>
-            <h3 data-i18n="door4-title" class="text-lg font-bold text-slate-900 dark:text-white mb-2">Solar + BESS Grid Infrastructure</h3>
-            <p data-i18n="door4-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Model 20-year contracted PPA cash flows (50 MW / 100 MWh), 70% senior debt sizing, and DSCR covenant stress-testing.</p>
+            <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess&amp;lang=en"
+                 target="_blank" rel="noopener noreferrer"
+                 data-i18n="door4-cta"
+                 class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
+                Launch Base Case ↗
+              </a>
+              <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess_downside&amp;lang=en"
+                 target="_blank" rel="noopener noreferrer"
+                 data-i18n="door4-stress-cta"
+                 class="text-sm font-semibold text-amber-500 hover:underline">
+                DSCR Stress-Test ↗
+              </a>
+            </div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-            <span data-i18n="door4-cta" class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 group-hover:underline">Launch Infrastructure Appraisal</span>
-          </div>
-        </a>
       </div>
     </div>
   </section>
