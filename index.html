@@ -1,13 +1,36 @@
-<!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth" style="background:#0B0F17;color-scheme:dark;">
+<!doctype html>
+<html lang="en" class="dark" style="background:#0B0F17;color-scheme:dark;">
 <head>
   <style>
+    :root {
+      color-scheme: dark;
+      --hub-bg: #0b0f17;
+      --hub-panel: #111726;
+      --hub-border: #1e293b;
+      --hub-accent: #f59e0b;
+    }
     html,
     body {
-      background-color: #0b0f17;
+      background-color: var(--hub-bg);
       color: #f8fafc;
       color-scheme: dark;
       margin: 0;
+    }
+    a,
+    button,
+    [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid var(--hub-accent);
+      outline-offset: 3px;
+    }
+    a:focus:not(:focus-visible),
+    button:focus:not(:focus-visible),
+    [role="button"]:focus:not(:focus-visible) {
+      outline: none;
     }
   </style>
   <meta charset="UTF-8" />
@@ -17,9 +40,6 @@
   <meta name="description" content="Bilingual institutional valuation, project finance, and FIRE planning tools." />
   <title>Kabamba Analytics | Institutional Valuation Engines & Wealth Planning</title>
 
-  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
-
-<!-- Tailwind CDN configuration (deferred, non-blocking runtime CSS) -->
   <script>
     window.tailwind = window.tailwind || {};
     window.tailwind.config = {
@@ -33,17 +53,11 @@
           }
         }
       }
-    }
+    };
   </script>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
   <script defer src="https://cdn.tailwindcss.com"></script>
   <style>
-    :root {
-      color-scheme: dark;
-      --hub-bg: #0B0F17;
-      --hub-panel: #111726;
-      --hub-border: #1E293B;
-      --hub-accent: #F59E0B;
-    }
     html,
     body {
       min-height: 100%;
@@ -55,24 +69,8 @@
       font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
     a,
-    button,
-    [role="button"] {
-      -webkit-tap-highlight-color: transparent;
-    }
-    a,
     a:visited {
       color: inherit;
-    }
-    a:focus-visible,
-    button:focus-visible,
-    [role="button"]:focus-visible {
-      outline: 2px solid var(--hub-accent);
-      outline-offset: 3px;
-    }
-    a:focus:not(:focus-visible),
-    button:focus:not(:focus-visible),
-    [role="button"]:focus:not(:focus-visible) {
-      outline: none;
     }
     .glass-card {
       background: rgba(17, 23, 38, 0.75);
