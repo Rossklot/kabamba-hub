@@ -3,14 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0F17" />
+  <meta name="description" content="Bilingual institutional valuation, project finance, and FIRE planning tools." />
   <title>Kabamba Analytics | Institutional Valuation Engines & Wealth Planning</title>
 
+  <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin />
 
-
-<!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+<!-- Tailwind CDN configuration (deferred, non-blocking runtime CSS) -->
   <script>
-    tailwind.config = {
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,6 +25,7 @@
       }
     }
   </script>
+  <script defer src="https://cdn.tailwindcss.com"></script>
   <style>
     .glass-card {
       background: rgba(17, 23, 38, 0.75);
@@ -80,17 +83,17 @@
     
     <nav class="flex items-center space-x-6 text-sm font-medium text-slate-400">
         <a href="#mandate-routing" data-i18n="nav-mandates" class="hidden sm:inline-block hover:text-white transition-colors">Mandates</a>
-      <a href="#about" class="hover:text-amber-400 transition-colors hidden sm:inline">Overview</a>
-      <a href="#models" class="hover:text-amber-400 transition-colors hidden sm:inline">Valuation Engines</a>
-      <a href="#case-studies" class="hover:text-amber-400 transition-colors">Case Studies</a>
+      <a href="#about" data-i18n="nav-overview" class="hover:text-amber-400 transition-colors hidden sm:inline">Overview</a>
+      <a href="#models" data-i18n="nav-engines" class="hover:text-amber-400 transition-colors hidden sm:inline">Valuation Engines</a>
+      <a href="#case-studies" data-i18n="nav-cases" class="hover:text-amber-400 transition-colors">Case Studies</a>
       
       <!-- Language Toggle (EN / FR) -->
       <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg p-1 font-mono text-xs">
-        <button onclick="setLanguage('en')" id="btn-en" class="px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold transition">EN</button>
-        <button onclick="setLanguage('fr')" id="btn-fr" class="px-2 py-1 rounded text-slate-400 hover:text-white transition">FR</button>
+        <button type="button" onclick="setLanguage('en')" id="btn-en" aria-label="Switch to English" aria-pressed="true" class="px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold transition">EN</button>
+        <button type="button" onclick="setLanguage('fr')" id="btn-fr" aria-label="Passer au francais" aria-pressed="false" class="px-2 py-1 rounded text-slate-400 hover:text-white transition">FR</button>
       </div>
 
-      <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=custom&amp;currency=%24&amp;lang=en" data-app-preset="custom" data-app-currency="$" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition font-mono text-xs hidden md:inline-block">
+      <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=custom&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="custom" data-app-currency="$" data-app-scenario="base" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition font-mono text-xs hidden md:inline-block">
         App Engine ↗
       </a>
     </nav>
@@ -123,7 +126,7 @@
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Door 1: Individual Investors & Families -->
-        <a href="https://kabamba-fire-calculator.streamlit.app" target="_blank" rel="noopener noreferrer"
+        <a href="https://kabamba-fire-calculator.streamlit.app/?currency=%24&amp;lang=en" data-fire-link data-fire-currency="$" target="_blank" rel="noopener noreferrer"
            class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 shadow-sm hover:border-emerald-500/60 dark:hover:border-emerald-400/60 hover:shadow-lg transition-all">
           <div>
             <div class="flex items-center justify-between mb-4">
@@ -139,7 +142,7 @@
         </a>
 
         <!-- Door 2: Junior Miners & Project Developers -->
-        <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=junior_mining&amp;archetype=small_scale_gold&amp;currency=%24&amp;lang=en" data-app-preset="junior_mining" data-app-archetype="small_scale_gold" data-app-currency="$" target="_blank" rel="noopener noreferrer"
+        <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=junior_mining&amp;archetype=small_scale_gold&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="junior_mining" data-app-archetype="small_scale_gold" data-app-currency="$" data-app-scenario="base" target="_blank" rel="noopener noreferrer"
            class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 shadow-sm hover:border-amber-500/60 dark:hover:border-amber-400/60 hover:shadow-lg transition-all">
           <div>
             <div class="flex items-center justify-between mb-4">
@@ -155,7 +158,7 @@
         </a>
 
         <!-- Door 3: Banks, Funds & Credit Committees -->
-        <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=credit_senior_facility&amp;currency=%24&amp;lang=en" data-app-preset="credit_senior_facility" data-app-currency="$" target="_blank" rel="noopener noreferrer"
+        <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=credit_senior_facility&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="credit_senior_facility" data-app-currency="$" data-app-scenario="base" target="_blank" rel="noopener noreferrer"
            class="group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/90 p-6 shadow-sm hover:border-sky-500/60 dark:hover:border-sky-400/60 hover:shadow-lg transition-all">
           <div>
             <div class="flex items-center justify-between mb-4">
@@ -182,13 +185,13 @@
               <p data-i18n="door4-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Model 20-year contracted PPA cash flows (50 MW / 100 MWh), 70% senior debt sizing, and DSCR covenant stress-testing.</p>
             </div>
             <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-              <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess&amp;currency=%24&amp;lang=en" data-app-preset="infra_solar_bess" data-app-currency="$"
+              <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="infra_solar_bess" data-app-currency="$" data-app-scenario="base"
                  target="_blank" rel="noopener noreferrer"
                  data-i18n="door4-cta"
                  class="text-sm font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
                 Launch Base Case ↗
               </a>
-              <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess_downside&amp;currency=%24&amp;lang=en" data-app-preset="infra_solar_bess_downside" data-app-currency="$"
+              <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=infra_solar_bess_downside&amp;currency=%24&amp;lang=en&amp;scenario=downside" data-app-preset="infra_solar_bess_downside" data-app-currency="$" data-app-scenario="downside"
                  target="_blank" rel="noopener noreferrer"
                  data-i18n="door4-stress-cta"
                  class="text-sm font-semibold text-amber-500 hover:underline">
@@ -281,7 +284,7 @@
             </div>
           </div>
           <div class="pt-6">
-            <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=mining_copper_10yr&amp;archetype=open_pit_copper&amp;currency=%24&amp;lang=en" data-app-preset="mining_copper_10yr" data-app-archetype="open_pit_copper" data-app-currency="$" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-amber-500/10 group-hover:shadow-amber-500/20 text-sm">
+            <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=mining_copper_10yr&amp;archetype=open_pit_copper&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="mining_copper_10yr" data-app-archetype="open_pit_copper" data-app-currency="$" data-app-scenario="base" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold py-3 px-4 rounded-xl transition shadow-lg shadow-amber-500/10 group-hover:shadow-amber-500/20 text-sm">
               <span data-i18n="btn-launch">Launch Engine</span> <span class="ml-2 transition-transform duration-200 group-hover:translate-x-1">➔</span>
             </a>
           </div>
@@ -318,7 +321,7 @@
             </div>
           </div>
           <div class="pt-6">
-            <a href="https://kabamba-fire-calculator.streamlit.app/" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl transition shadow-lg block border border-slate-700 text-sm">
+            <a href="https://kabamba-fire-calculator.streamlit.app/?currency=%24&amp;lang=en" data-fire-link data-fire-currency="$" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl transition shadow-lg block border border-slate-700 text-sm">
               <span data-i18n="btn-calc">Launch Calculator</span> ➔
             </a>
           </div>
@@ -355,7 +358,7 @@
             </div>
           </div>
           <div class="pt-6">
-            <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=custom&amp;currency=%24&amp;lang=en" data-app-preset="custom" data-app-currency="$" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl transition shadow-lg block border border-slate-700 text-sm">
+            <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=custom&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="custom" data-app-currency="$" data-app-scenario="base" target="_blank" rel="noopener noreferrer" class="w-full text-center bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 rounded-xl transition shadow-lg block border border-slate-700 text-sm">
               <span data-i18n="btn-workspace">Open Workspace</span> ➔
             </a>
           </div>
@@ -489,7 +492,7 @@
         </div>
 
         <div class="flex justify-end pt-4 border-t border-slate-800">
-          <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=mining_copper_10yr&amp;archetype=open_pit_copper&amp;currency=%24&amp;lang=en" data-app-preset="mining_copper_10yr" data-app-archetype="open_pit_copper" data-app-currency="$" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-amber-500/10">
+          <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=mining_copper_10yr&amp;archetype=open_pit_copper&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="mining_copper_10yr" data-app-archetype="open_pit_copper" data-app-currency="$" data-app-scenario="base" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition shadow-lg shadow-amber-500/10">
             <span data-i18n="btn-test-model">Test the Interactive Model & Export Executive PDF Report</span>
             <span>↗</span>
           </a>
@@ -621,7 +624,7 @@
           
           <!-- Elite Launch Action Button -->
           <div>
-            <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=junior_mining&amp;archetype=small_scale_gold&amp;currency=%24&amp;lang=en" data-app-preset="junior_mining" data-app-archetype="small_scale_gold" data-app-currency="$"
+            <a href="https://kabamba-appraisal-tool.streamlit.app/?preset=junior_mining&amp;archetype=small_scale_gold&amp;currency=%24&amp;lang=en&amp;scenario=base" data-app-preset="junior_mining" data-app-archetype="small_scale_gold" data-app-currency="$" data-app-scenario="base"
                target="_blank" 
                rel="noopener noreferrer" 
                class="w-full inline-flex items-center justify-center bg-gradient-to-r from-amber-500 via-amber-400 to-amber-500 hover:from-amber-400 hover:to-amber-300 text-slate-950 font-bold px-5 py-3 rounded-xl transition text-sm shadow-xl shadow-amber-500/10 tracking-wide">
@@ -654,6 +657,25 @@
   <script>
     const translations = {
       en: {
+        "nav-mandates": "Mandates",
+        "nav-overview": "Overview",
+        "nav-engines": "Valuation Engines",
+        "nav-cases": "Case Studies",
+        "doors-eyebrow": "Capital Mandate Routing",
+        "doors-title": "Select Your Analytical Door",
+        "doors-subtitle": "Jump straight into a pre-calibrated engine tailored to your balance sheet, project stage, or credit mandate.",
+        "door1-tag": "Door 01 · Personal Wealth",
+        "door1-title": "Individual Investors & Families",
+        "door1-desc": "Model Coast FIRE milestones, multi-currency compounding runways, and safe withdrawal targets—or receive a direct handoff from a liquidity exit.",
+        "door1-cta": "Launch FIRE Runway Tracker",
+        "door2-tag": "Door 02 · Real Assets & Mining",
+        "door2-title": "Junior Miners & Project Developers",
+        "door2-desc": "Stress-test multi-year CapEx, exploration phases, commodity sensitivity, and reclamation liabilities with institutional NPV, IRR, and MIRR metrics.",
+        "door2-cta": "Open Pre-Loaded Mining DCF",
+        "door3-tag": "Door 03 · Institutional Credit",
+        "door3-title": "Banks, Funds & Credit Committees",
+        "door3-desc": "Evaluate senior debt service coverage (DSCR), leveraged vs. unleveraged returns, lease-vs-buy structures, and export board-ready PDF memos.",
+        "door3-cta": "Launch Credit & DSCR Engine",
         "hero-tag": "Institutional Capital Appraisal Frameworks",
         "hero-title": "Precision Financial Engineering & Project Analytics",
         "hero-desc": "Interactive discounted cash flow engines, debt amortization schedules, hurdle rate sensitivity analysis, and project valuation suites.",
@@ -735,6 +757,25 @@
         "footer-tag-2": "Project Finance"
       },
       fr: {
+        "nav-mandates": "Mandats",
+        "nav-overview": "Présentation",
+        "nav-engines": "Moteurs d'évaluation",
+        "nav-cases": "Études de cas",
+        "doors-eyebrow": "Acheminement selon le mandat",
+        "doors-title": "Sélectionnez votre porte analytique",
+        "doors-subtitle": "Accédez directement à un moteur préconfiguré adapté à votre bilan, à l'étape du projet ou à votre mandat de crédit.",
+        "door1-tag": "Porte 01 · Patrimoine personnel",
+        "door1-title": "Investisseurs individuels & familles",
+        "door1-desc": "Modélisez les jalons Coast FIRE, les horizons composés multi-devises et les retraits sécurisés, ou reprenez directement une sortie de liquidité.",
+        "door1-cta": "Lancer le suivi de trajectoire FIRE",
+        "door2-tag": "Porte 02 · Actifs réels & mines",
+        "door2-title": "Mineurs juniors & promoteurs de projets",
+        "door2-desc": "Testez les CapEx pluriannuels, les phases d'exploration, la sensibilité aux matières premières et les passifs de remise en état avec les indicateurs VAN, TRI et TRIM.",
+        "door2-cta": "Ouvrir le DCF minier préchargé",
+        "door3-tag": "Porte 03 · Crédit institutionnel",
+        "door3-title": "Banques, fonds & comités de crédit",
+        "door3-desc": "Évaluez la couverture du service de la dette senior (DSCR), les rendements avec et sans effet de levier, les structures de location-achat et les rapports PDF.",
+        "door3-cta": "Lancer le moteur crédit & DSCR",
         "door4-tag": "Porte 04 · Infrastructure",
         "door4-title": "Infrastructure Solaire + BESS",
         "door4-desc": "Modélisez des flux de trésorerie PPA sur 20 ans (50 MW / 100 MWh), une dette senior à 70 % et des tests de résistance DSCR.",
@@ -821,22 +862,50 @@
       }
     };
 
+    const SAFE_CURRENCIES = new Set(["$", "€", "£", "¥", "CAD", "USD", "EUR", "GBP", "CHF", "JPY", "CFA", "XOF"]);
+    function safeStateValue(key, value, fallback = "") {
+      if (typeof value !== "string") return fallback;
+      if (key === "currency") return SAFE_CURRENCIES.has(value) ? value : fallback;
+      if (key === "lang") return value === "fr" ? "fr" : (value === "en" ? "en" : fallback);
+      if (!/^[a-zA-Z0-9_.%+-]{1,64}$/.test(value)) return fallback;
+      return value;
+    }
+
     function updateAppraisalLinks(lang) {
+      const incoming = new URLSearchParams(window.location.search);
+      const incomingCurrency = safeStateValue("currency", incoming.get("currency"), "");
+      const incomingScenario = safeStateValue("scenario", incoming.get("scenario"), "");
+
       document.querySelectorAll("[data-app-preset]").forEach(link => {
         const params = new URLSearchParams();
         params.set("preset", link.dataset.appPreset);
-        if (link.dataset.appArchetype) {
-          params.set("archetype", link.dataset.appArchetype);
-        }
-        if (link.dataset.appCurrency) {
-          params.set("currency", link.dataset.appCurrency);
-        }
+        if (link.dataset.appArchetype) params.set("archetype", link.dataset.appArchetype);
+        const currency = incomingCurrency || safeStateValue("currency", link.dataset.appCurrency, "$");
+        params.set("currency", currency);
+        const scenario = incomingScenario || safeStateValue("scenario", link.dataset.appScenario, "");
+        if (scenario) params.set("scenario", scenario);
         params.set("lang", lang);
         link.href = "https://kabamba-appraisal-tool.streamlit.app/?" + params.toString();
       });
     }
 
+    function updateFireLinks(lang) {
+      const incoming = new URLSearchParams(window.location.search);
+      document.querySelectorAll("[data-fire-link]").forEach(link => {
+        const params = new URLSearchParams();
+        ["portfolio", "age", "target_age", "spend", "scenario", "archetype"].forEach(key => {
+          const value = safeStateValue(key, incoming.get(key), "");
+          if (value) params.set(key, value);
+        });
+        const currency = safeStateValue("currency", incoming.get("currency"), link.dataset.fireCurrency || "$");
+        params.set("currency", currency);
+        params.set("lang", lang);
+        link.href = "https://kabamba-fire-calculator.streamlit.app/?" + params.toString();
+      });
+    }
+
     function setLanguage(lang) {
+      lang = lang === "fr" ? "fr" : "en";
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (translations[lang] && translations[lang][key]) {
@@ -845,17 +914,25 @@
       });
 
       updateAppraisalLinks(lang);
+      updateFireLinks(lang);
       try {
         localStorage.setItem("kabamba-language", lang);
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", lang);
+        window.history.replaceState({}, "", url);
       } catch (_) {}
 
       if (lang === 'en') {
         document.getElementById('btn-en').className = "px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold transition";
         document.getElementById('btn-fr').className = "px-2 py-1 rounded text-slate-400 hover:text-white transition";
+        document.getElementById('btn-en').setAttribute('aria-pressed', 'true');
+        document.getElementById('btn-fr').setAttribute('aria-pressed', 'false');
         document.documentElement.setAttribute('lang', 'en');
       } else {
         document.getElementById('btn-fr').className = "px-2 py-1 rounded bg-amber-500 text-slate-950 font-bold transition";
         document.getElementById('btn-en').className = "px-2 py-1 rounded text-slate-400 hover:text-white transition";
+        document.getElementById('btn-fr').setAttribute('aria-pressed', 'true');
+        document.getElementById('btn-en').setAttribute('aria-pressed', 'false');
         document.documentElement.setAttribute('lang', 'fr');
       }
     }
@@ -864,32 +941,52 @@
   <script>
   document.addEventListener("DOMContentLoaded", () => {
     let activeLanguage = "en";
+    const incomingLanguage = new URLSearchParams(window.location.search).get("lang");
+    if (incomingLanguage === "fr" || incomingLanguage === "en") {
+      activeLanguage = incomingLanguage;
+    } else {
     try {
       activeLanguage = localStorage.getItem("kabamba-language") === "fr" ? "fr" : "en";
     } catch (_) {}
+    }
     setLanguage(activeLanguage);
 
     const counters = document.querySelectorAll(".counter");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute("data-target"));
+        const decimals = parseInt(counter.getAttribute("data-decimals")) || 0;
+        counter.textContent = target.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      });
+      return;
+    }
     
     const animateCounter = (counter) => {
       const target = parseFloat(counter.getAttribute("data-target"));
       const decimals = parseInt(counter.getAttribute("data-decimals")) || 0;
       const duration = 2000;
-      const stepTime = 20;
-      const steps = duration / stepTime;
-      const increment = target / steps;
-      let current = 0;
-
-      const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
+      const startedAt = performance.now();
+      const frame = (now) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        const current = target * progress;
+        if (progress >= 1) {
           counter.textContent = target.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
-          clearInterval(timer);
         } else {
           counter.textContent = current.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+          requestAnimationFrame(frame);
         }
-      }, stepTime);
+      };
+      requestAnimationFrame(frame);
     };
+
+    if (!("IntersectionObserver" in window)) {
+      counters.forEach(counter => {
+        const target = parseFloat(counter.getAttribute("data-target"));
+        const decimals = parseInt(counter.getAttribute("data-decimals")) || 0;
+        counter.textContent = target.toLocaleString(undefined, { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+      });
+      return;
+    }
 
     const observer = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
