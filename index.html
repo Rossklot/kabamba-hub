@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en" class="dark scroll-smooth" style="background:#0B0F17;color-scheme:dark;">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0B0F17" />
+  <meta name="color-scheme" content="dark" />
   <meta name="description" content="Bilingual institutional valuation, project finance, and FIRE planning tools." />
   <title>Kabamba Analytics | Institutional Valuation Engines & Wealth Planning</title>
 
@@ -27,6 +28,43 @@
   </script>
   <script defer src="https://cdn.tailwindcss.com"></script>
   <style>
+    :root {
+      color-scheme: dark;
+      --hub-bg: #0B0F17;
+      --hub-panel: #111726;
+      --hub-border: #1E293B;
+      --hub-accent: #F59E0B;
+    }
+    html,
+    body {
+      min-height: 100%;
+      background-color: var(--hub-bg);
+    }
+    body {
+      margin: 0;
+      color: #F1F5F9;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a,
+    button,
+    [role="button"] {
+      -webkit-tap-highlight-color: transparent;
+    }
+    a,
+    a:visited {
+      color: inherit;
+    }
+    a:focus-visible,
+    button:focus-visible,
+    [role="button"]:focus-visible {
+      outline: 2px solid var(--hub-accent);
+      outline-offset: 3px;
+    }
+    a:focus:not(:focus-visible),
+    button:focus:not(:focus-visible),
+    [role="button"]:focus:not(:focus-visible) {
+      outline: none;
+    }
     .glass-card {
       background: rgba(17, 23, 38, 0.75);
       backdrop-filter: blur(12px);
@@ -65,7 +103,7 @@
 
 </head>
 
-<body class="bg-brandDark text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+<body class="bg-brandDark text-slate-100 font-sans antialiased min-h-screen flex flex-col justify-between selection:bg-amber-500 selection:text-black" style="background:#0B0F17;color-scheme:dark;">
 
   <!-- Background Mesh Glow -->
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
